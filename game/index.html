@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span class="eye"></span><span class="eye alt"></span></div>
+      <div>
+        <h1>Double Take</h1>
+        <p class="tagline">Spot the difference</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label">Level</span><span class="stat-value" id="hud-level">1 · Cozy Kitchen</span></div>
+      <div class="stat"><span class="stat-label">Found</span><span class="stat-value" id="hud-found">0 / 7</span></div>
+      <div class="stat"><span class="stat-label">Remaining</span><span class="stat-value accent" id="hud-remaining">7</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="hud-time">0:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="hud-score">0</span></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><span class="stat-value" id="hud-mistakes">0</span></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound: on</button>
+    </div>
+  </header>
+
+  <nav id="level-bar" aria-label="Levels"></nav>
+  <div id="progress" aria-hidden="true"></div>
+
+  <main id="stage">
+    <figure class="panel">
+      <figcaption><span class="panel-tag">Original</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-a" width="640" height="480"></canvas>
+        <canvas id="marks-a" class="marks" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <figcaption><span class="panel-tag alt">Altered</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-b" width="640" height="480"></canvas>
+        <canvas id="marks-b" class="marks" width="640" height="480"></canvas>
+      </div>
+    </figure>
+
+    <div id="overlay">
+      <div class="card">
+        <h2 id="overlay-title">Double Take</h2>
+        <p id="overlay-text">Two pictures, almost identical. Click every spot where the
+        altered picture differs from the original — on either picture. Find them all
+        before your mistakes pile up: each find scores, each wrong click costs time.</p>
+        <div id="overlay-levels"></div>
+        <button id="overlay-main" type="button">Start · Cozy Kitchen</button>
+        <p class="keys">Keys: <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>4</kbd> level</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="status" role="status">Pick a level to begin.</footer>
+</div>
+<script src="src/scenes.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
